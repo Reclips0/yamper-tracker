@@ -49,13 +49,6 @@
       margin: 0 auto;
     }
 
-    .footer-bottom {
-      text-align: center;
-      margin-top: 30px;
-      border-top: 1px solid #444;
-      padding-top: 20px;
-    }
-
     body {
       font-family: 'Plus Jakarta Sans', sans-serif;
       background-color: var(--md-sys-color-background);
@@ -69,7 +62,7 @@
       color: var(--md-sys-color-on-primary-container);
       padding: 2.5rem 2rem;
       border-radius: var(--md-shape-corner-extra-large);
-      margin-bottom: 2rem;
+      margin-bottom: 1.5rem;
       display: flex;
       flex-direction: column;
       gap: 1rem;
@@ -100,15 +93,85 @@
       gap: 0.5rem;
     }
 
+    /* Row inside the header containing the stats and the filter button */
+    .header-interactive-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      z-index: 1;
+    }
+
+    .stats-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
     .stats-badge {
-      background-color: var(--md-sys-color-on-primary-container);
-      color: var(--md-sys-color-primary-container);
+      background-color: rgba(38, 26, 0, 0.08);
+      color: var(--md-sys-color-on-primary-container);
+      border: 1px solid rgba(38, 26, 0, 0.15);
       padding: 0.5rem 1.25rem;
       border-radius: var(--md-shape-corner-full);
       font-weight: 700;
-      width: fit-content;
       font-size: 0.9rem;
+    }
+
+    /* Style emphasis for vault value badge inside header context */
+    #vault-value-badge {
+      background-color: rgba(0, 83, 19, 0.08);
+      border-color: rgba(0, 83, 19, 0.2);
+      color: #005313;
+    }
+
+    .toggle-filter-btn {
+      background-color: var(--md-sys-color-primary);
+      color: var(--md-sys-color-on-primary);
+      border: none;
+      padding: 0.6rem 1.25rem;
+      font-size: 0.9rem;
+      font-weight: 700;
+      border-radius: var(--md-shape-corner-full);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      transition: all 0.2s ease;
+      box-shadow: 0px 2px 4px rgba(0,0,0,0.05);
+    }
+
+    .toggle-filter-btn:hover {
+      opacity: 0.9;
+      transform: translateY(-1px);
+    }
+
+    .progress-container {
+      width: 100%;
+      height: 10px;
+      background-color: rgba(38, 26, 0, 0.15);
+      border-radius: var(--md-shape-corner-full);
+      overflow: hidden;
       z-index: 1;
+      margin-top: 0.5rem;
+    }
+
+    .progress-bar {
+      height: 100%;
+      background-color: var(--md-sys-color-primary);
+      width: 0%;
+      transition: width var(--md-duration-long2) var(--md-easing-emphasized);
+    }
+
+    .collapsible-wrapper {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height var(--md-duration-long2) var(--md-easing-emphasized);
+    }
+
+    .collapsible-wrapper.expanded {
+      max-height: 500px;
     }
 
     .controls-container {
@@ -181,7 +244,6 @@
 
     @media (orientation: portrait) {
       .card-grid {
-        display: grid;
         grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
         gap: 2rem;
       }
@@ -189,7 +251,6 @@
 
     @media (orientation: landscape) {
       .card-grid {
-        display: grid;
         grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
         gap: 2rem;
       }
@@ -216,7 +277,7 @@
       width: 100%;
       aspect-ratio: 45 / 64;
       background-color: var(--md-sys-color-surface-variant);
-      border-radius: 18px 18px 18px 18px;
+      border-radius: 18px;
       overflow: hidden;
       display: flex;
       align-items: center;
@@ -228,7 +289,6 @@
       width: 100%;
       height: 100%;
       object-fit: cover;
-      transition: transform 0.3s ease;
     }
 
     .yamper-card.collected .image-container::after {
@@ -318,53 +378,66 @@
       text-align: center;
       font-weight: 500;
     }
-
-    .progress-container {
-      width: 100%;
-      height: 10px;
-      background-color: rgba(38, 26, 0, 0.15); /* Subtle dark track to contrast the header */
-      border-radius: var(--md-shape-corner-full);
-      overflow: hidden;
-      z-index: 1;
-      margin-top: 0.5rem;
-    }
-
-    .progress-bar {
-      height: 100%;
-      background-color: var(--md-sys-color-primary);
-      width: 0%; /* Starts at 0, JavaScript will update this */
-      transition: width var(--md-duration-long2) var(--md-easing-emphasized);
-    }
   </style>
 </head>
 <body>
 
 <header>
   <h1><ion-icon name="flash"></ion-icon> Yamper Vault</h1>
-  <div class="stats-badge" id="total-stats">Computing status...</div>
+  
+  <!-- Content row nested back inside the header container -->
+  <div class="header-interactive-row">
+    <div class="stats-group">
+      <div class="stats-badge" id="collection-count-badge">Collected: -- / -- Cards</div>
+      <div class="stats-badge" id="vault-value-badge">Vault Value: $0.00</div>
+    </div>
+    
+    <button class="toggle-filter-btn" id="toggle-filter-btn">
+      <ion-icon name="options-outline"></ion-icon> Filter & Sort
+    </button>
+  </div>
+
   <div class="progress-container">
     <div class="progress-bar" id="collection-progress"></div>
   </div>
 </header>
 
-<section class="controls-container">
-  <div class="filter-group" id="series-filter-row">
-    <span class="filter-label">Series:</span>
-  </div>
+<div class="collapsible-wrapper" id="filter-wrapper">
+  <section class="controls-container">
+    <div class="filter-group" id="series-filter-row">
+      <span class="filter-label">Series:</span>
+    </div>
 
-  <div class="filter-group">
-    <span class="filter-label">Status:</span>
-    <div class="chip active" data-filter-type="status" data-value="all">
-      <span class="material-icons-rounded"><ion-icon name="checkmark-circle"></ion-icon></span>Show All
+    <div class="filter-group">
+      <span class="filter-label">Status:</span>
+      <div class="chip active" data-filter-type="status" data-value="all">
+        <span class="material-icons-rounded"><ion-icon name="checkmark-circle"></ion-icon></span>Show All
+      </div>
+      <div class="chip" data-filter-type="status" data-value="collected">
+        <span class="material-icons-rounded"><ion-icon name="checkmark-circle"></ion-icon></span>Collected Only
+      </div>
+      <div class="chip" data-filter-type="status" data-value="uncollected">
+        <span class="material-icons-rounded"><ion-icon name="checkmark-circle"></ion-icon></span>Not Collected
+      </div>
     </div>
-    <div class="chip" data-filter-type="status" data-value="collected">
-      <span class="material-icons-rounded"><ion-icon name="checkmark-circle"></ion-icon></span>Collected Only
+
+    <div class="filter-group" id="sort-filter-row">
+      <span class="filter-label">Sort By:</span>
+      <div class="chip active" data-sort-type="alphabetical">
+        <span class="material-icons-rounded"><ion-icon name="swap-vertical"></ion-icon></span>Alphabetical
+      </div>
+      <div class="chip" data-sort-type="set_number">
+        <span class="material-icons-rounded"><ion-icon name="swap-vertical"></ion-icon></span>Set Number
+      </div>
+      <div class="chip" data-sort-type="release_date">
+        <span class="material-icons-rounded"><ion-icon name="swap-vertical"></ion-icon></span>Release Date
+      </div>
+      <div class="chip" data-sort-type="price">
+        <span class="material-icons-rounded"><ion-icon name="swap-vertical"></ion-icon></span>Price
+      </div>
     </div>
-    <div class="chip" data-filter-type="status" data-value="uncollected">
-      <span class="material-icons-rounded"><ion-icon name="checkmark-circle"></ion-icon></span>Not Collected
-    </div>
-  </div>
-</section>
+  </section>
+</div>
 
 <main class="card-grid" id="card-container">
 </main>
@@ -372,7 +445,7 @@
 <footer>
   <div class="footer-container">
     <div class="footer-section">
-      <h4>Website v5.1</h4>
+      <h4>Website v6</h4>
       <h4>Card list and info updated Jul 3 2026</h4>
     </div>
     <div class="footer-section">
@@ -389,7 +462,8 @@
   let fullCollectionData = [];
   let activeFilters = {
     series: 'all',
-    status: 'all'
+    status: 'all',
+    sortBy: 'alphabetical'
   };
 
   function getCollectedIds() {
@@ -414,7 +488,6 @@
 
   async function initDashboard() {
     try {
-      // Fetch both configurations in parallel
       const [categoriesRes, cardsRes] = await Promise.all([
         fetch('categories.json'),
         fetch('cards.json')
@@ -427,6 +500,8 @@
 
       generateCategoryChips(categories);
       setupStatusFilterListeners();
+      setupSortListeners();
+      setupPanelToggle();
       applyFiltersAndRender();
     } catch (err) {
       document.getElementById('card-container').innerHTML = `
@@ -439,17 +514,21 @@
     }
   }
 
-  // Render dynamic chips generated straight out of categories.json
+  function setupPanelToggle() {
+    const toggleBtn = document.getElementById('toggle-filter-btn');
+    const wrapper = document.getElementById('filter-wrapper');
+    toggleBtn.addEventListener('click', () => {
+      wrapper.classList.toggle('expanded');
+    });
+  }
+
   function generateCategoryChips(categories) {
     const seriesRow = document.getElementById('series-filter-row');
-
-    // Build the standard base "All" toggle option
     let html = `
                 <div class="chip active" data-filter-type="series" data-value="all">
                     <span class="material-icons-rounded"><ion-icon name="checkmark-circle"></ion-icon></span>All Series
                 </div>
             `;
-
     categories.forEach(cat => {
       html += `
                     <div class="chip" data-filter-type="series" data-value="${cat.id}">
@@ -457,7 +536,6 @@
                     </div>
                 `;
     });
-
     seriesRow.innerHTML = html;
     setupDynamicChipsListeners();
   }
@@ -484,18 +562,64 @@
     });
   }
 
+  function setupSortListeners() {
+    document.querySelectorAll('#sort-filter-row .chip').forEach(chip => {
+      chip.addEventListener('click', () => {
+        document.querySelectorAll('#sort-filter-row .chip').forEach(sib => sib.classList.remove('active'));
+        chip.classList.add('active');
+        activeFilters.sortBy = chip.getAttribute('data-sort-type');
+        applyFiltersAndRender();
+      });
+    });
+  }
+
+  function parseFirstHalfSetNumber(card) {
+    if (card.first_half_set_number !== undefined && card.first_half_set_number !== null) {
+      return parseInt(card.first_half_set_number, 10) || 0;
+    }
+    if (!card.set_number) return 0;
+    const firstHalf = card.set_number.split('/')[0];
+    const cleanNumbers = firstHalf.replace(/\D/g, ''); 
+    return parseInt(cleanNumbers, 10) || 0;
+  }
+
+  function parseCardPrice(priceString) {
+    if (!priceString) return 0;
+    return parseFloat(priceString.replace(/[^0-9.-]+/g, "")) || 0;
+  }
+
   function applyFiltersAndRender() {
     const collectedIds = getCollectedIds();
 
-    const filtered = fullCollectionData.filter(card => {
+    let filtered = fullCollectionData.filter(card => {
       const matchesSeries = (activeFilters.series === 'all' || card.series === activeFilters.series);
-
       const isOwned = collectedIds.includes(card.card_id);
       let matchesStatus = true;
       if (activeFilters.status === 'collected') matchesStatus = isOwned;
       if (activeFilters.status === 'uncollected') matchesStatus = !isOwned;
-
       return matchesSeries && matchesStatus;
+    });
+
+    filtered.sort((a, b) => {
+      if (activeFilters.sortBy === 'alphabetical') {
+        return (a.name || '').localeCompare(b.name || '');
+      } 
+      if (activeFilters.sortBy === 'set_number') {
+        return parseFirstHalfSetNumber(a) - parseFirstHalfSetNumber(b);
+      } 
+      if (activeFilters.sortBy === 'release_date') {
+        const dateA = a.release_date ? new Date(a.release_date).getTime() : 0;
+        const dateB = b.release_date ? new Date(b.release_date).getTime() : 0;
+        
+        if (dateA === dateB) {
+          return parseFirstHalfSetNumber(a) - parseFirstHalfSetNumber(b);
+        }
+        return dateA - dateB;
+      } 
+      if (activeFilters.sortBy === 'price') {
+        return parseCardPrice(b.est_price) - parseCardPrice(a.est_price);
+      }
+      return 0;
     });
 
     renderGrid(filtered, collectedIds);
@@ -503,7 +627,8 @@
 
   function renderGrid(items, collectedIds) {
     const container = document.getElementById('card-container');
-    const stats = document.getElementById('total-stats');
+    const countBadge = document.getElementById('collection-count-badge');
+    const valueBadge = document.getElementById('vault-value-badge');
     container.innerHTML = '';
 
     let totalValue = 0;
@@ -512,12 +637,12 @@
     fullCollectionData.forEach(c => {
       if(collectedIds.includes(c.card_id)) {
         totalCollectedCount++;
-        const cleanPrice = parseFloat(c.est_price.replace(/[^0-9.-]+/g, "")) || 0;
-        totalValue += cleanPrice;
+        totalValue += parseCardPrice(c.est_price);
       }
     });
 
-    stats.textContent = `Collected: ${totalCollectedCount} / ${fullCollectionData.length} Cards • Vault Value: $${totalValue.toFixed(2)}`;
+    countBadge.textContent = `Collected: ${totalCollectedCount} / ${fullCollectionData.length} Cards`;
+    valueBadge.textContent = `Vault Value: $${totalValue.toFixed(2)}`;
 
     const progressBar = document.getElementById('collection-progress');
     const progressPercent = fullCollectionData.length ? (totalCollectedCount / fullCollectionData.length) * 100 : 0;

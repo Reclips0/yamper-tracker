@@ -5,6 +5,8 @@
     "name": "Yamper - Sword & Shield Base",
     "image_url": "https://www.serebii.net/card/swordshield/73.jpg",
     "set_number": "073/202",
+    "first_half_set_number": 73,
+    "release_date": "2020-02-07",
     "est_price": "$0.26"
   },
   {
@@ -13,6 +15,8 @@
     "name": "Yamper - Sword & Shield Base",
     "image_url": "https://www.serebii.net/card/swordshield/74.jpg",
     "set_number": "074/202",
+    "first_half_set_number": 74,
+    "release_date": "2020-02-07",
     "est_price": "$0.44"
   },
   {
@@ -21,6 +25,8 @@
     "name": "Yamper - Pokemon 2022 Battle Academy",
     "image_url" : "https://i.ebayimg.com/images/g/b0oAAeSwSQRp2trb/s-l500.jpg",
     "set_number": "074/202",
+    "first_half_set_number": 74,
+    "release_date": "2022-06-01",
     "est_price": "$1.59"
   },
   {
@@ -29,6 +35,8 @@
     "name": "Yamper - Champion Series 2022",
     "image_url": "https://www.packmagik.com/_next/image?url=https%3A%2F%2Ffa15662732ebbf197bcb3f8cd08717f5.cdn.bubble.io%2Ff1747995614617x688615731386856400%2F244_yamper.webp&w=240&q=60",
     "set_number": "244/S-P",
+    "first_half_set_number": 244,
+    "release_date": "2021-10-03",
     "est_price": "$0.01"
   },
   {
@@ -37,6 +45,8 @@
     "name": "Yamper - Shining Fates",
     "image_url": "https://www.serebii.net/card/shiningfates/h39.jpg",
     "set_number": "SV039/SV122",
+    "first_half_set_number": 39,
+    "release_date": "2021-02-19",
     "est_price": "$19.99"
   },
   {
@@ -45,6 +55,8 @@
     "name": "Yamper - Battle Styles",
     "image_url": "https://www.serebii.net/card/battlestyles/52.jpg",
     "set_number": "052/163",
+    "first_half_set_number": 52,
+    "release_date": "2021-03-19",
     "est_price": "$0.66"
   },
   {
@@ -53,6 +65,8 @@
     "name": "Yamper - Temporal Forces",
     "image_url": "https://www.serebii.net/card/temporalforces/58.jpg",
     "set_number": "058/162",
+    "first_half_set_number": 58,
+    "release_date": "2024-03-22",
     "est_price": "$0.25"
   },
   {
@@ -61,6 +75,8 @@
     "name": "Yamper - Phantasmal Flames",
     "image_url": "https://www.serebii.net/card/phantasmalflames/30.jpg",
     "set_number": "030/094",
+    "first_half_set_number": 30,
+    "release_date": "2021-11-14",
     "est_price": "$0.27"
   },
   {
@@ -69,6 +85,8 @@
     "name": "Yamper - Phantasmal Flames Illustration Rare",
     "image_url": "https://www.serebii.net/card/phantasmalflames/99.jpg",
     "set_number": "099/094",
+    "first_half_set_number": 99,
+    "release_date": "2021-11-14",
     "est_price": "$3.19"
   },
   {
@@ -77,6 +95,8 @@
     "name": "Pokemon Breeder's Nurturing",
     "image_url": "https://www.serebii.net/card/darknessablaze/166.jpg",
     "set_number": "166/189",
+    "first_half_set_number": 166,
+    "release_date": "2020-08-14",
     "est_price": "$0.34"
   },
   {
@@ -85,6 +105,8 @@
     "name": "Pokemon Breeder's Nurturing Ultra Rare",
     "image_url": "https://www.serebii.net/card/darknessablaze/188.jpg",
     "set_number": "188/189",
+    "first_half_set_number": 188,
+    "release_date": "2020-08-14",
     "est_price": "$3.20"
   },
   {
@@ -93,6 +115,8 @@
     "name": "Pokemon Breeder's Nurturing Secret Rare/Rainbow Rare",
     "image_url": "https://www.serebii.net/card/darknessablaze/195.jpg",
     "set_number": "195/189",
+    "first_half_set_number": 195,
+    "release_date": "2020-08-14",
     "est_price": "$4.70"
   },
   {
@@ -101,6 +125,8 @@
     "name": "Joltik Paradox Rift Illustration Rare",
     "image_url": "https://www.serebii.net/card/paradoxrift/196.jpg",
     "set_number": "196/182",
+    "first_half_set_number": 196,
+    "release_date": "2023-11-03",
     "est_price": "$24.00"
   }
 ]
