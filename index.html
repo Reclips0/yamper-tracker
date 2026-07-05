@@ -93,7 +93,6 @@
       gap: 0.5rem;
     }
 
-    /* Row inside the header containing the stats and the filter button */
     .header-interactive-row {
       display: flex;
       justify-content: space-between;
@@ -119,7 +118,6 @@
       font-size: 0.9rem;
     }
 
-    /* Style emphasis for vault value badge inside header context */
     #vault-value-badge {
       background-color: rgba(0, 83, 19, 0.08);
       border-color: rgba(0, 83, 19, 0.2);
@@ -385,7 +383,6 @@
 <header>
   <h1><ion-icon name="flash"></ion-icon> Yamper Vault</h1>
   
-  <!-- Content row nested back inside the header container -->
   <div class="header-interactive-row">
     <div class="stats-group">
       <div class="stats-badge" id="collection-count-badge">Collected: -- / -- Cards</div>
@@ -423,13 +420,14 @@
 
     <div class="filter-group" id="sort-filter-row">
       <span class="filter-label">Sort By:</span>
-      <div class="chip active" data-sort-type="alphabetical">
+      <div class="chip" data-sort-type="alphabetical">
         <span class="material-icons-rounded"><ion-icon name="swap-vertical"></ion-icon></span>Alphabetical
       </div>
       <div class="chip" data-sort-type="set_number">
         <span class="material-icons-rounded"><ion-icon name="swap-vertical"></ion-icon></span>Set Number
       </div>
-      <div class="chip" data-sort-type="release_date">
+      <!-- Added .active class here for release date visual styling sync -->
+      <div class="chip active" data-sort-type="release_date">
         <span class="material-icons-rounded"><ion-icon name="swap-vertical"></ion-icon></span>Release Date
       </div>
       <div class="chip" data-sort-type="price">
@@ -445,7 +443,7 @@
 <footer>
   <div class="footer-container">
     <div class="footer-section">
-      <h4>Website v6</h4>
+      <h4>Website v6.1</h4>
       <h4>Card list and info updated Jul 3 2026</h4>
     </div>
     <div class="footer-section">
@@ -460,10 +458,11 @@
 
 <script>
   let fullCollectionData = [];
+  // Set default sorting mode configuration to 'release_date'
   let activeFilters = {
     series: 'all',
     status: 'all',
-    sortBy: 'alphabetical'
+    sortBy: 'release_date'
   };
 
   function getCollectedIds() {
