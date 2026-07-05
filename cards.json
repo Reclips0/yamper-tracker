@@ -24,12 +24,20 @@
     "est_price": "$1.59"
   },
   {
+    "card_id": "swsh244_promo",
+    "series": "Promo",
+    "name": "Yamper - Champion Series 2022",
+    "image_url": "https://www.packmagik.com/_next/image?url=https%3A%2F%2Ffa15662732ebbf197bcb3f8cd08717f5.cdn.bubble.io%2Ff1747995614617x688615731386856400%2F244_yamper.webp&w=240&q=60",
+    "set_number": "244/S-P",
+    "est_price": "$0.01"
+  }
+  {
     "card_id": "sh039",
     "series": "S/V",
     "name": "Yamper - Shining Fates",
     "image_url": "https://www.serebii.net/card/shiningfates/h39.jpg",
     "set_number": "SV039/SV122",
-    "est_price": "$16.48"
+    "est_price": "$19.99"
   },
   {
     "card_id": "bs052",
@@ -82,7 +90,7 @@
   {
     "card_id": "da195",
     "series": "Sw/Sh",
-    "name": "Pokemon Breeder's Nurturing Seceret Rare/Rainbow Rare",
+    "name": "Pokemon Breeder's Nurturing Secret Rare/Rainbow Rare",
     "image_url": "https://www.serebii.net/card/darknessablaze/195.jpg",
     "set_number": "195/189",
     "est_price": "$4.70"
