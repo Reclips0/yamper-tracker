@@ -175,10 +175,10 @@
     "set_number": "196/182",
     "first_half_set_number": 196,
     "release_date": "2023-11-03",
-    "est_price": "$24.00",
+    "est_price": "$7.35",
     "price_source": "sv10-???",
     "tcgdex_api_url": "https://api.tcgdex.net/v2/en/cards/swsh3-195",
-    "market_price": 24,
-    "last_updated": null
+    "market_price": 7.35,
+    "last_updated": "2026-07-29T02:22:19.167Z"
   }
 ]

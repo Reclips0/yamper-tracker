@@ -376,6 +376,39 @@
       text-align: center;
       font-weight: 500;
     }
+
+    .footer-refresh-btn {
+      margin-left: 0.5rem;
+      border: none;
+      background: transparent;
+      color: var(--md-sys-color-primary);
+      cursor: pointer;
+      font-size: 1rem;
+      padding: 0.25rem 0.45rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 999px;
+      transition: background-color 0.2s ease, transform 0.2s ease;
+    }
+
+    .footer-refresh-btn:hover {
+      background-color: rgba(121, 89, 0, 0.12);
+    }
+
+    .footer-refresh-btn:active {
+      animation: footer-refresh-spin 0.4s linear;
+    }
+
+    .footer-refresh-btn:disabled {
+      opacity: 0.6;
+      cursor: wait;
+    }
+
+    @keyframes footer-refresh-spin {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
+    }
   </style>
 </head>
 <body>
@@ -443,8 +476,10 @@
 <footer>
   <div class="footer-container">
     <div class="footer-section">
-      <h4>Website v6.1</h4>
-      <h4>Card list and info updated Jul 3 2026</h4>
+      <h4>Website v7 build 2</h4>
+      <h4 id="pricing-status-line" style="display:inline-flex; align-items:center; gap:0.35rem;">
+        <span>Pricing updated —</span>
+      </h4>
     </div>
     <div class="footer-section">
       <h4>Quick Links</h4>
@@ -485,6 +520,56 @@
     applyFiltersAndRender();
   }
 
+  function formatPricingTimestamp(value) {
+    if (!value) return 'Pricing updated — never';
+    const date = new Date(value);
+    if (Number.isNaN(date.getTime())) return 'Pricing updated — unknown';
+    return `Pricing updated ${date.toLocaleString()}`;
+  }
+
+  function updatePricingStatus() {
+    const statusLine = document.getElementById('pricing-status-line');
+    const statusText = statusLine?.querySelector('span');
+    const latestTimestamp = fullCollectionData.length
+      ? fullCollectionData.find(card => card.last_updated)?.last_updated || null
+      : null;
+    if (statusText) {
+      statusText.textContent = formatPricingTimestamp(latestTimestamp);
+    }
+  }
+
+  async function refreshPrices() {
+    const button = document.querySelector('.footer-refresh-btn');
+    if (button) button.disabled = true;
+
+    try {
+      const res = await fetch('/api/refresh-prices', { method: 'POST' });
+      if (!res.ok) throw new Error('Failed to refresh prices');
+      const data = await res.json();
+      const cardsRes = await fetch('/api/cards');
+      if (!cardsRes.ok) throw new Error('Failed to load refreshed card data');
+      fullCollectionData = await cardsRes.json();
+      updatePricingStatus();
+      applyFiltersAndRender();
+      return data;
+    } finally {
+      if (button) button.disabled = false;
+    }
+  }
+
+  function setupPricingRefresh() {
+    const statusLine = document.getElementById('pricing-status-line');
+    if (!statusLine) return;
+
+    const button = document.createElement('button');
+    button.className = 'footer-refresh-btn';
+    button.type = 'button';
+    button.setAttribute('aria-label', 'Refresh prices');
+    button.innerHTML = '↻';
+    button.addEventListener('click', refreshPrices);
+    statusLine.appendChild(button);
+  }
+
   async function initDashboard() {
     try {
       const [categoriesRes, cardsRes] = await Promise.all([
@@ -501,6 +586,8 @@
       setupStatusFilterListeners();
       setupSortListeners();
       setupPanelToggle();
+      setupPricingRefresh();
+      updatePricingStatus();
       applyFiltersAndRender();
     } catch (err) {
       document.getElementById('card-container').innerHTML = `
@@ -646,6 +733,7 @@
     const progressBar = document.getElementById('collection-progress');
     const progressPercent = fullCollectionData.length ? (totalCollectedCount / fullCollectionData.length) * 100 : 0;
     progressBar.style.width = `${progressPercent}%`;
+    updatePricingStatus();
 
     if (items.length === 0) {
       container.innerHTML = `<p class="error-msg" style="background:transparent; color:var(--md-sys-color-on-surface-variant)">No matching items match your active parameters.</p>`;
