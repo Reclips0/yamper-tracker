@@ -1,7 +1,7 @@
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
-const { readCardsFile, refreshPriceData } = require('./price-service');
+const { readCardsFile, refreshPriceData } = require('../price-service');
 
 const port = process.env.PORT || 3000;
 
