@@ -489,7 +489,7 @@
     try {
       const [categoriesRes, cardsRes] = await Promise.all([
         fetch('categories.json'),
-        fetch('cards.json')
+        fetch('/api/cards')
       ]);
 
       if (!categoriesRes.ok || !cardsRes.ok) throw new Error("Resource load issue");
