@@ -7,7 +7,11 @@
     "set_number": "073/202",
     "first_half_set_number": 73,
     "release_date": "2020-02-07",
-    "est_price": "$0.26"
+    "est_price": "$0.26",
+    "price_source": "swsh1-73",
+    "tcgdex_api_url": "https://api.tcgdex.net/v2/en/cards/swsh1-73",
+    "market_price": 0.26,
+    "last_updated": null
   },
   {
     "card_id": "swsh074",
@@ -17,17 +21,25 @@
     "set_number": "074/202",
     "first_half_set_number": 74,
     "release_date": "2020-02-07",
-    "est_price": "$0.44"
+    "est_price": "$0.44",
+    "price_source": "swsh1-74",
+    "tcgdex_api_url": "https://api.tcgdex.net/v2/en/cards/swsh1-74",
+    "market_price": 0.44,
+    "last_updated": null
   },
   {
     "card_id": "swsh074_promo",
     "series": "Promo",
     "name": "Yamper - Pokemon 2022 Battle Academy",
-    "image_url" : "https://i.ebayimg.com/images/g/b0oAAeSwSQRp2trb/s-l500.jpg",
+    "image_url": "https://i.ebayimg.com/images/g/b0oAAeSwSQRp2trb/s-l500.jpg",
     "set_number": "074/202",
     "first_half_set_number": 74,
     "release_date": "2022-06-01",
-    "est_price": "$1.59"
+    "est_price": "$1.59",
+    "price_source": "swsh1-74",
+    "tcgdex_api_url": "https://api.tcgdex.net/v2/en/cards/swsh1-74",
+    "market_price": 1.59,
+    "last_updated": null
   },
   {
     "card_id": "swsh244_promo",
@@ -37,7 +49,11 @@
     "set_number": "244/S-P",
     "first_half_set_number": 244,
     "release_date": "2021-10-03",
-    "est_price": "$0.01"
+    "est_price": "$0.12",
+    "price_source": "swsh5-52",
+    "tcgdex_api_url": "https://api.tcgdex.net/v2/en/cards/swsh5-52",
+    "market_price": 0.12,
+    "last_updated": "2026-07-30T02:37:47.105Z"
   },
   {
     "card_id": "sh039",
@@ -47,7 +63,11 @@
     "set_number": "SV039/SV122",
     "first_half_set_number": 39,
     "release_date": "2021-02-19",
-    "est_price": "$19.99"
+    "est_price": "$5.76",
+    "price_source": "swsh4.5sv-SV039",
+    "tcgdex_api_url": "https://api.tcgdex.net/v2/en/cards/swsh4.5sv-SV039",
+    "market_price": 5.76,
+    "last_updated": "2026-07-30T02:37:47.105Z"
   },
   {
     "card_id": "bs052",
@@ -57,7 +77,11 @@
     "set_number": "052/163",
     "first_half_set_number": 52,
     "release_date": "2021-03-19",
-    "est_price": "$0.66"
+    "est_price": "$0.06",
+    "price_source": "swsh2-52",
+    "tcgdex_api_url": "https://api.tcgdex.net/v2/en/cards/swsh2-52",
+    "market_price": 0.06,
+    "last_updated": "2026-07-30T02:37:47.105Z"
   },
   {
     "card_id": "tf058",
@@ -67,7 +91,11 @@
     "set_number": "058/162",
     "first_half_set_number": 58,
     "release_date": "2024-03-22",
-    "est_price": "$0.25"
+    "est_price": "$0.14",
+    "price_source": "sv05-058",
+    "tcgdex_api_url": "https://api.tcgdex.net/v2/en/cards/sv05-058",
+    "market_price": 0.14,
+    "last_updated": "2026-07-30T02:37:47.105Z"
   },
   {
     "card_id": "pf030",
@@ -77,7 +105,11 @@
     "set_number": "030/094",
     "first_half_set_number": 30,
     "release_date": "2021-11-14",
-    "est_price": "$0.27"
+    "est_price": "$0.11",
+    "price_source": "me02-030",
+    "tcgdex_api_url": "https://api.tcgdex.net/v2/en/cards/me02-030",
+    "market_price": 0.11,
+    "last_updated": "2026-07-30T02:37:47.105Z"
   },
   {
     "card_id": "pf099",
@@ -87,7 +119,11 @@
     "set_number": "099/094",
     "first_half_set_number": 99,
     "release_date": "2021-11-14",
-    "est_price": "$3.19"
+    "est_price": "$2.17",
+    "price_source": "me02-099",
+    "tcgdex_api_url": "https://api.tcgdex.net/v2/en/cards/me02-099",
+    "market_price": 2.17,
+    "last_updated": "2026-07-30T02:37:47.105Z"
   },
   {
     "card_id": "da166",
@@ -97,7 +133,11 @@
     "set_number": "166/189",
     "first_half_set_number": 166,
     "release_date": "2020-08-14",
-    "est_price": "$0.34"
+    "est_price": "$0.24",
+    "price_source": "swsh3-166",
+    "tcgdex_api_url": "https://api.tcgdex.net/v2/en/cards/swsh3-166",
+    "market_price": 0.24,
+    "last_updated": "2026-07-30T02:37:47.105Z"
   },
   {
     "card_id": "da188",
@@ -107,7 +147,11 @@
     "set_number": "188/189",
     "first_half_set_number": 188,
     "release_date": "2020-08-14",
-    "est_price": "$3.20"
+    "est_price": "$3.63",
+    "price_source": "swsh3-188",
+    "tcgdex_api_url": "https://api.tcgdex.net/v2/en/cards/swsh3-188",
+    "market_price": 3.63,
+    "last_updated": "2026-07-30T02:37:47.105Z"
   },
   {
     "card_id": "da195",
@@ -117,7 +161,11 @@
     "set_number": "195/189",
     "first_half_set_number": 195,
     "release_date": "2020-08-14",
-    "est_price": "$4.70"
+    "est_price": "$7.61",
+    "price_source": "swsh3-195",
+    "tcgdex_api_url": "https://api.tcgdex.net/v2/en/cards/swsh3-195",
+    "market_price": 7.61,
+    "last_updated": "2026-07-30T02:37:47.105Z"
   },
   {
     "card_id": "pr196",
@@ -127,6 +175,10 @@
     "set_number": "196/182",
     "first_half_set_number": 196,
     "release_date": "2023-11-03",
-    "est_price": "$24.00"
+    "est_price": "$7.61",
+    "price_source": "sv10-???",
+    "tcgdex_api_url": "https://api.tcgdex.net/v2/en/cards/swsh3-195",
+    "market_price": 7.61,
+    "last_updated": "2026-07-30T02:37:47.105Z"
   }
 ]
