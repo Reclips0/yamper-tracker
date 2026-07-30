@@ -1,41 +1,57 @@
+/**
+ * Local development server.
+ *
+ * Serves the static front end (index.html, categories.json) from the project
+ * root and implements the same two endpoints that the Vercel functions in
+ * ./cards.js and ./refresh-prices.js provide in production:
+ *
+ *   GET  /api/cards           -> the full card list, prices refreshed if stale
+ *   POST /api/refresh-prices  -> force a refresh, returns how many cards have prices
+ *
+ * Run it with `npm start`.
+ */
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
 const { readCardsFile, refreshPriceData } = require('../price-service');
 
-const port = process.env.PORT || 3000;
+const PORT = process.env.PORT || 3000;
 
-const server = http.createServer(async (req, res) => {
-  if (req.url === '/api/cards') {
-    try {
-      const cards = readCardsFile(path.join(__dirname, 'cards.json'));
-      const refreshed = await refreshPriceData(cards, { persist: true });
-      res.writeHead(200, { 'Content-Type': 'application/json' });
-      res.end(JSON.stringify(refreshed));
-    } catch (err) {
-      res.writeHead(500, { 'Content-Type': 'application/json' });
-      res.end(JSON.stringify({ error: err.message }));
-    }
-    return;
-  }
+// Static files and cards.json live one level up, in the project root.
+const ROOT_DIR = path.join(__dirname, '..');
+const CARDS_PATH = path.join(ROOT_DIR, 'cards.json');
 
-  if (req.url === '/api/refresh-prices') {
-    try {
-      const cards = readCardsFile(path.join(__dirname, 'cards.json'));
-      const refreshed = await refreshPriceData(cards, { persist: true });
-      res.writeHead(200, { 'Content-Type': 'application/json' });
-      res.end(JSON.stringify({ updated: refreshed.filter(card => card.last_updated).length }));
-    } catch (err) {
-      res.writeHead(500, { 'Content-Type': 'application/json' });
-      res.end(JSON.stringify({ error: err.message }));
-    }
-    return;
-  }
+// Only these extensions are ever served; anything else falls back to a
+// download-style content type.
+const CONTENT_TYPES = {
+  '.html': 'text/html; charset=utf-8',
+  '.js': 'application/javascript; charset=utf-8',
+  '.json': 'application/json; charset=utf-8',
+  '.css': 'text/css; charset=utf-8'
+};
 
-  const filePath = req.url === '/' ? '/index.html' : req.url;
-  const absolutePath = path.join(__dirname, filePath);
+function sendJson(res, statusCode, payload) {
+  res.writeHead(statusCode, { 'Content-Type': 'application/json; charset=utf-8' });
+  res.end(JSON.stringify(payload));
+}
 
-  if (!absolutePath.startsWith(__dirname)) {
+/**
+ * Reads cards.json and brings any stale prices up to date.
+ * `persist` controls whether the refreshed prices are written back to disk.
+ */
+async function loadRefreshedCards({ persist }) {
+  const cards = readCardsFile(CARDS_PATH);
+  return refreshPriceData(cards, { filePath: CARDS_PATH, persist });
+}
+
+function serveStaticFile(urlPath, res) {
+  // '/' means the dashboard. Strip any query string before touching the disk.
+  const relativePath = urlPath === '/' ? '/index.html' : urlPath.split('?')[0];
+  const absolutePath = path.join(ROOT_DIR, relativePath);
+
+  // path.join collapses '..' segments, so this check keeps requests such as
+  // /../../etc/passwd from escaping the project directory.
+  if (!absolutePath.startsWith(ROOT_DIR)) {
     res.writeHead(403);
     res.end('Forbidden');
     return;
@@ -47,16 +63,41 @@ const server = http.createServer(async (req, res) => {
       res.end('Not found');
       return;
     }
-    const ext = path.extname(absolutePath).toLowerCase();
-    const contentType = {
-      '.html': 'text/html; charset=utf-8',
-      '.js': 'application/javascript; charset=utf-8',
-      '.json': 'application/json; charset=utf-8'
-    }[ext] || 'application/octet-stream';
 
-    res.writeHead(200, { 'Content-Type': contentType });
+    const ext = path.extname(absolutePath).toLowerCase();
+    res.writeHead(200, { 'Content-Type': CONTENT_TYPES[ext] || 'application/octet-stream' });
     res.end(data);
   });
+}
+
+const server = http.createServer(async (req, res) => {
+  const [urlPath] = req.url.split('?');
+
+  if (urlPath === '/api/cards') {
+    try {
+      // Read-only endpoint: refresh in memory but leave cards.json alone.
+      sendJson(res, 200, await loadRefreshedCards({ persist: false }));
+    } catch (err) {
+      sendJson(res, 500, { error: err.message });
+    }
+    return;
+  }
+
+  if (urlPath === '/api/refresh-prices') {
+    try {
+      const refreshed = await loadRefreshedCards({ persist: true });
+      sendJson(res, 200, { updated: refreshed.filter(card => card.last_updated).length });
+    } catch (err) {
+      sendJson(res, 500, { error: err.message });
+    }
+    return;
+  }
+
+  serveStaticFile(urlPath, res);
 });
 
-module.exports = app; 
+server.listen(PORT, () => {
+  console.log(`Yamper tracker running at http://localhost:${PORT}`);
+});
+
+module.exports = server;

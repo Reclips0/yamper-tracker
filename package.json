@@ -2,8 +2,10 @@
   "name": "yamper-tracker",
   "version": "1.0.0",
   "private": true,
+  "description": "Collection tracker for Yamper Pokemon cards, with prices from the TCGdex API.",
   "scripts": {
-    "start": "node server.js",
+    "start": "node api/server.js",
+    "update-prices": "node update-prices.js",
     "test": "node --test"
   }
 }
