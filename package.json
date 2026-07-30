@@ -4,7 +4,7 @@
   "private": true,
   "description": "Collection tracker for Yamper Pokemon cards, with prices from the TCGdex API.",
   "scripts": {
-    "start": "node api/server.js",
+    "start": "node dev-server.js",
     "update-prices": "node update-prices.js",
     "test": "node --test"
   }

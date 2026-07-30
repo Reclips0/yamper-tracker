@@ -1,24 +1,26 @@
 /**
  * Local development server.
  *
- * Serves the static front end (index.html, categories.json) from the project
- * root and implements the same two endpoints that the Vercel functions in
- * ./cards.js and ./refresh-prices.js provide in production:
+ * Serves the static front end (index.html, categories.json) and implements the
+ * same two endpoints that the Vercel functions in api/cards.js and
+ * api/refresh-prices.js provide in production:
  *
  *   GET  /api/cards           -> the full card list, prices refreshed if stale
  *   POST /api/refresh-prices  -> force a refresh, returns how many cards have prices
  *
- * Run it with `npm start`.
+ * Run it with `npm start`. This file is deliberately NOT inside api/ (Vercel
+ * would try to deploy it as a serverless function) and is deliberately not
+ * named server.js or index.js (Vercel treats those as a Node server entrypoint
+ * and would deploy it instead of the static site).
  */
 const http = require('http');
 const fs = require('fs');
 const path = require('path');
-const { readCardsFile, refreshPriceData } = require('../price-service');
+const { readCardsFile, refreshPriceData } = require('./price-service');
 
 const PORT = process.env.PORT || 3000;
 
-// Static files and cards.json live one level up, in the project root.
-const ROOT_DIR = path.join(__dirname, '..');
+const ROOT_DIR = __dirname;
 const CARDS_PATH = path.join(ROOT_DIR, 'cards.json');
 
 // Only these extensions are ever served; anything else falls back to a
