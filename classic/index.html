@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#ead7ff">
+  <title>Pokémon Classic Collection Tracker</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --primary: #7442a6;
+      --on-primary: #fff;
+      --primary-container: #ead7ff;
+      --on-primary-container: #291044;
+      --secondary: #ffcb62;
+      --surface: #fbf7ff;
+      --surface-variant: #eee3f7;
+      --on-surface: #211a26;
+      --on-surface-variant: #51445a;
+      --outline: #82738d;
+      --background: #fffaff;
+      --radius: 22px;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Plus Jakarta Sans', sans-serif; background: var(--background); color: var(--on-surface); padding: 2rem; line-height: 1.5; }
+    header { position: relative; overflow: hidden; display: flex; flex-direction: column; gap: 1rem; padding: 2rem; margin-bottom: 1.5rem; border-radius: 28px; color: var(--on-primary-container); background: var(--primary-container); }
+    header::after { content: ''; position: absolute; width: 150px; height: 150px; right: -25px; bottom: -40px; background: var(--secondary); border-radius: 50%; opacity: .7; }
+    h1 { position: relative; z-index: 1; font-size: clamp(1.7rem, 5vw, 2.5rem); font-weight: 800; letter-spacing: -.5px; }
+    .toolbar { position: relative; z-index: 1; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 1rem; }
+    .badges, .toolbar-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .75rem; }
+    .badge { padding: .5rem 1rem; border: 1px solid #29104426; border-radius: 999px; background: #2910440d; font-size: .9rem; font-weight: 700; }
+    .value { color: #005313; background: #00531312; border-color: #00531333; }
+    .link, button { display: inline-flex; align-items: center; justify-content: center; min-height: 42px; padding: .6rem 1rem; border: 1px solid currentColor; border-radius: 999px; color: var(--on-primary-container); background: transparent; font: inherit; font-size: .9rem; font-weight: 700; text-decoration: none; cursor: pointer; }
+    button { border: 0; background: var(--primary); color: var(--on-primary); }
+    .link:hover, button:hover { filter: brightness(.95); }
+    .progress { position: relative; z-index: 1; height: 10px; overflow: hidden; border-radius: 999px; background: #29104426; }
+    .progress-bar { height: 100%; width: 0; background: var(--primary); transition: width .3s ease; }
+    .controls { display: none; margin-bottom: 1.5rem; padding: 1.25rem; border: 1px solid var(--surface-variant); border-radius: var(--radius); background: var(--surface); }
+    .controls.open { display: flex; flex-wrap: wrap; align-items: center; gap: .75rem; }
+    .control-label { margin-right: .25rem; color: var(--on-surface-variant); font-size: .8rem; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; }
+    .chip { display: inline-flex; padding: .45rem .9rem; border: 1px solid var(--outline); border-radius: 999px; color: var(--on-surface-variant); background: var(--background); font-size: .85rem; font-weight: 650; cursor: pointer; user-select: none; }
+    .chip.active { color: var(--on-primary-container); border-color: var(--primary); background: var(--primary-container); }
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 1.5rem; }
+    .card { display: flex; flex-direction: column; gap: .85rem; padding: 1rem; border: 1px solid var(--surface-variant); border-radius: var(--radius); background: var(--surface); transition: transform .2s ease, box-shadow .2s ease; }
+    .card:hover { transform: translateY(-3px); box-shadow: 0 12px 24px #7442a615; }
+    .card.collected { border-color: #a3cfbb; background: #f4faf6; }
+    .image-wrap { position: relative; overflow: hidden; aspect-ratio: 45 / 64; border-radius: 16px; background: var(--surface-variant); }
+    .image-wrap img { width: 100%; height: 100%; object-fit: cover; }
+    .collected .image-wrap::after { content: 'COLLECTED'; position: absolute; top: 10px; right: 8px; padding: .25rem .55rem; border-radius: 999px; color: #fff; background: #18743a; font-size: .65rem; font-weight: 800; letter-spacing: .04em; }
+    .card-name { font-size: 1.05rem; font-weight: 800; }
+    .meta { display: flex; align-items: center; justify-content: space-between; gap: .5rem; }
+    .number { padding: .2rem .55rem; border-radius: 999px; color: var(--on-surface-variant); background: var(--surface-variant); font-size: .78rem; }
+    .price { color: var(--primary); font-weight: 800; }
+    .product-link { color: var(--primary); font-size: .8rem; font-weight: 700; text-decoration: none; }
+    .action { width: 100%; margin-top: auto; border-radius: 12px; }
+    .collected .action { color: var(--on-surface-variant); background: var(--surface-variant); }
+    .message { grid-column: 1 / -1; padding: 2rem; color: var(--on-surface-variant); text-align: center; }
+    footer { padding: 2rem 0; color: var(--on-surface-variant); font-size: .85rem; text-align: center; }
+    @media (max-width: 600px) { body { padding: 1rem; } header { padding: 1.5rem; } .card-grid { grid-template-columns: repeat(auto-fill, minmax(145px, 1fr)); gap: 1rem; } .card { padding: .75rem; } }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Pokémon Classic Collection</h1>
+    <div class="toolbar">
+      <div class="badges">
+        <div class="badge" id="count">Collected: 0 / 0 Cards</div>
+        <div class="badge value" id="value">Collection Value: $0.00</div>
+      </div>
+      <div class="toolbar-actions">
+        <a class="link" href="../">Yamper Vault</a>
+        <button id="toggle-filters" type="button">Filter & Sort</button>
+      </div>
+    </div>
+    <div class="progress"><div class="progress-bar" id="progress"></div></div>
+  </header>
+  <section class="controls" id="controls" aria-label="Collection filters and sorting">
+    <span class="control-label">Status:</span>
+    <span class="chip active" data-status="all" tabindex="0" role="button">Show All</span>
+    <span class="chip" data-status="collected" tabindex="0" role="button">Collected</span>
+    <span class="chip" data-status="uncollected" tabindex="0" role="button">Not Collected</span>
+    <span class="control-label">Sort:</span>
+    <span class="chip active" data-sort="alphabetical" tabindex="0" role="button">Name</span>
+    <span class="chip" data-sort="price" tabindex="0" role="button">Price</span>
+  </section>
+  <main class="card-grid" id="cards" aria-live="polite"></main>
+  <footer>Pokémon 30th Celebration Classic Collection · Prices are estimates and may change.</footer>
+  <script>
+    const storageKey = 'pokemon_classic_collected_cards';
+    const trackerDirectory = window.location.pathname
+      .replace(/\/index\.html$/i, '/')
+      .replace(/\/?$/, '/');
+    const cardListUrl = `${trackerDirectory}cards.json`;
+    let cards = [];
+    let statusFilter = 'all';
+    let sortBy = 'alphabetical';
+
+    function getCollected() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(storageKey) || '[]');
+        return Array.isArray(saved) ? saved : [];
+      } catch {
+        return [];
+      }
+    }
+
+    function parsePrice(price) {
+      return Number.parseFloat(String(price || '').replace(/[^0-9.-]/g, '')) || 0;
+    }
+
+    function toggleCollected(cardId) {
+      const collected = getCollected();
+      const next = collected.includes(cardId)
+        ? collected.filter(id => id !== cardId)
+        : [...collected, cardId];
+      localStorage.setItem(storageKey, JSON.stringify(next));
+      render();
+    }
+
+    function render() {
+      const collected = getCollected();
+      const ownedCards = cards.filter(card => collected.includes(card.card_id));
+      const totalValue = ownedCards.reduce((sum, card) => sum + parsePrice(card.est_price), 0);
+      document.getElementById('count').textContent = `Collected: ${ownedCards.length} / ${cards.length} Cards`;
+      document.getElementById('value').textContent = `Collection Value: $${totalValue.toFixed(2)}`;
+      document.getElementById('progress').style.width = `${cards.length ? ownedCards.length / cards.length * 100 : 0}%`;
+
+      const visibleCards = cards.filter(card => {
+        const isOwned = collected.includes(card.card_id);
+        return statusFilter === 'all' || (statusFilter === 'collected' ? isOwned : !isOwned);
+      });
+      visibleCards.sort((a, b) => sortBy === 'price'
+        ? parsePrice(b.est_price) - parsePrice(a.est_price)
+        : (a.name || '').localeCompare(b.name || ''));
+
+      const grid = document.getElementById('cards');
+      if (!visibleCards.length) {
+        grid.innerHTML = `<p class="message">${cards.length ? 'No cards match the selected filter.' : 'No cards found. Check cards.json in this folder.'}</p>`;
+        return;
+      }
+
+      grid.replaceChildren(...visibleCards.map(card => {
+        const isOwned = collected.includes(card.card_id);
+        const article = document.createElement('article');
+        article.className = `card${isOwned ? ' collected' : ''}`;
+        article.innerHTML = `
+          <div class="image-wrap"><img loading="lazy"></div>
+          <div class="card-name"></div>
+          <div class="meta"><span class="number"></span><span class="price"></span></div>
+          <a class="product-link" target="_blank" rel="noopener noreferrer">View on TCGplayer</a>
+          <button class="action" type="button"></button>`;
+        const image = article.querySelector('img');
+        image.src = card.image_url;
+        image.alt = card.name || 'Pokémon card';
+        article.querySelector('.card-name').textContent = card.name || 'Pokémon card';
+        article.querySelector('.number').textContent = card.set_number || '';
+        article.querySelector('.price').textContent = card.est_price || '';
+        article.querySelector('.product-link').href = card.tcgplayer_url || '#';
+        const action = article.querySelector('.action');
+        action.textContent = isOwned ? 'Remove from Collection' : 'Add to Collection';
+        action.addEventListener('click', () => toggleCollected(card.card_id));
+        return article;
+      }));
+    }
+
+    function activateChip(chip, selector, update) {
+      update(chip);
+      document.querySelectorAll(selector).forEach(item => item.classList.toggle('active', item === chip));
+      render();
+    }
+
+    document.getElementById('toggle-filters').addEventListener('click', () => {
+      document.getElementById('controls').classList.toggle('open');
+    });
+    document.querySelectorAll('[data-status]').forEach(chip => {
+      const activate = () => activateChip(chip, '[data-status]', selected => statusFilter = selected.dataset.status);
+      chip.addEventListener('click', activate);
+      chip.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') activate(); });
+    });
+    document.querySelectorAll('[data-sort]').forEach(chip => {
+      const activate = () => activateChip(chip, '[data-sort]', selected => sortBy = selected.dataset.sort);
+      chip.addEventListener('click', activate);
+      chip.addEventListener('keydown', event => { if (event.key === 'Enter' || event.key === ' ') activate(); });
+    });
+
+    fetch(cardListUrl)
+      .then(response => {
+        if (!response.ok) throw new Error('Card list could not be loaded');
+        return response.json();
+      })
+      .then(data => {
+        if (!Array.isArray(data)) throw new Error('Card list has an invalid format');
+        cards = data;
+        render();
+      })
+      .catch(() => {
+        document.getElementById('cards').innerHTML = '<p class="message">Unable to load cards.json. Start Live Server from the project root and open /classic/.</p>';
+      });
+  </script>
+</body>
+</html>

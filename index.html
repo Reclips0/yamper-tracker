@@ -145,6 +145,21 @@
       transform: translateY(-1px);
     }
 
+    .mode-link {
+      color: var(--md-sys-color-on-primary-container);
+      font-size: 0.9rem;
+      font-weight: 700;
+      text-decoration: none;
+      padding: 0.55rem 1rem;
+      border: 1px solid currentColor;
+      border-radius: var(--md-shape-corner-full);
+      transition: background-color 0.2s ease;
+    }
+
+    .mode-link:hover {
+      background-color: rgba(38, 26, 0, 0.08);
+    }
+
     .progress-container {
       width: 100%;
       height: 10px;
@@ -389,9 +404,12 @@
       <div class="stats-badge" id="vault-value-badge">Vault Value: $0.00</div>
     </div>
     
-    <button class="toggle-filter-btn" id="toggle-filter-btn">
-      <ion-icon name="options-outline"></ion-icon> Filter & Sort
-    </button>
+    <div class="stats-group">
+      <a class="mode-link" href="classic/">Classic Collection</a>
+      <button class="toggle-filter-btn" id="toggle-filter-btn">
+        <ion-icon name="options-outline"></ion-icon> Filter & Sort
+      </button>
+    </div>
   </div>
 
   <div class="progress-container">
